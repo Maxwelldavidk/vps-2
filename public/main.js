@@ -1,5 +1,5 @@
 // Load the CSV data
-const dataUrl = "~/public/CSE_442_Final_project.csv";
+const dataUrl = "CSE_442_Final_project.csv";
 
 // Fetch the data and embed the Vega-Lite visualizations
 fetch(dataUrl)
