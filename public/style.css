@@ -18,6 +18,32 @@ header {
   padding: 20px;
   border-bottom: 3px solid #FFD700;
 }
+button {
+  background-color: #FFD700; /* Gold color */
+  color: black;
+  border: none;
+  padding: 15px 30px;  /* Increase padding to make buttons bigger */
+  font-size: 20px;      /* Increase text size */
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+  border-radius: 8px;   /* Rounded corners */
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #ffcc00; /* Slightly darker gold on hover */
+}
+
+button:active {
+  transform: scale(0.95); /* Slight shrink effect when clicked */
+}
+
+/* If you want a fixed width and height */
+button.large {
+  width: 200px;
+  height: 100px;
+}
 @keyframes floatLogo {
   0% {
       transform: translateY(0);
