@@ -2,16 +2,16 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="style.css" />
-  <title>Visualizing a Premier League Season 23-24</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Visualizing a Premier League Season 23-24</title>
 
-  <!-- D3.js and Vega-Lite -->
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <!-- D3.js and Vega-Lite -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 
 <body>
@@ -21,23 +21,75 @@
                 <img src="Premier_League_3D_logo.webp" alt="EPL Logo" class="logo">
             </a>
         </h1>
-        <h2>Premier League 23-24 Season Data Visualization</h2>
-        <div id="epl"></div>
-       
+        <h2>Experience Manchester City's Historic Four-Year Championship Run</h2>
     </header>
 
-    <div>
-        <button id="toggleButton" class="large">▶ Play</button>
+    <div class="scroll-container">
+        <div class="text-sections">
+            <section class="text-content" id="section1">
+                <h2>Introduction</h2>
+                <p>(Add two-three paragraphs on content below)</p>
+                <p>Man City's historic four-year run told through their final championship season.</p>
+              
+            </section>
+            
+            <section class="text-content" id="section2">
+                <h2>Rocky Start</h2>
+                <p>(Add two-three paragraphs on content below)</p>
+                <p>(Add audio)</p>
+                <p>Week 9 - Rocky first championship (13th place in week 9 during the 2021 season).</p>
+            </section>
+    
+            <section class="text-content" id="section3">
+                <h2>Dominance Begins</h2>
+                <p>(Add two-three paragraphs on content below)</p>
+                <p>Week 15 - Fears unfounded, never lost the lead at this point during the 2022 season.</p>
+            </section>
+    
+    
+            <section class="text-content" id="section5">
+                <h2>Final Week Drama</h2>
+                <p>(Add two-three paragraphs on content below)</p>
+                <p>Week 37 - Arsenal blows lead in the final week of the 2023 season.</p>
+            </section>
+    
+            <section class="text-content" id="section6">
+                <h2>History Made</h2>
+                <p>(Add two-three paragraphs on content below)</p>
+                <p>Week 38 - Man City becomes the first team in history to win four championships in a row in 2024.</p>
+                <p>Scroll down to the right (outside of blue box) to play trivia!</p>
+            </section>
+        </div>
+    
+        <div class="graph-container">
+            <div id="epl"></div>
+        </div>
     </div>
     
+    <!-- Quiz Section -->
+    <div class="quiz-container">
+        <h1>Premier League Trivia</h1>
+        <p>Click on an image to play True or False!</p>
+
+        <!-- Icon Grid -->
+        <div id="icon-grid" class="icon-grid"></div>
+
+        <!-- Question Section -->
+        <div id="question-container" class="question-container">
+            <p id="question">Click an image to start!</p>
+            <div class="answer-buttons">
+                <button id="true-btn" class="answer-btn">True</button>
+                <button id="false-btn" class="answer-btn">False</button>
+            </div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div id="feedback" class="feedback-container"></div>
+    </div>
     
-
-
-  <script src="main.js"></script>
-  <p>
-    <strong>Team Members</strong>: Salim, David, Forrest, Dave
-</p>
+    <script src="main.js"></script>
+    <script src="quiz.js"></script>
 </body>
-
 </html>
+
 

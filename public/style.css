@@ -1,49 +1,26 @@
-/* Apply a background image */
+/* General styling */
 body {
-  background-image: url('bg.jpg.webp'); /* Replace with your image */
+  background-image: url('bg.jpg.webp'); /* Main background */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
   font-family: Arial, sans-serif;
-  color: white; /* Adjust text color for better contrast */
-  text-align: center;
+  color: white;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
-/* Style the header */
+/* Header styling */
 header {
-  background: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+  background: rgba(0, 0, 0, 0.6);
   padding: 20px;
   border-bottom: 3px solid #FFD700;
-}
-button {
-  background-color: #FFD700; /* Gold color */
-  color: black;
-  border: none;
-  padding: 15px 30px;  /* Increase padding to make buttons bigger */
-  font-size: 20px;      /* Increase text size */
-  font-weight: bold;
-  margin: 10px;
-  cursor: pointer;
-  border-radius: 8px;   /* Rounded corners */
-  transition: background 0.3s ease;
+  text-align: center;
 }
 
-button:hover {
-  background-color: #ffcc00; /* Slightly darker gold on hover */
-}
-
-button:active {
-  transform: scale(0.95); /* Slight shrink effect when clicked */
-}
-
-/* If you want a fixed width and height */
-button.large {
-  width: 200px;
-  height: 90px;
-}
+/* Floating effect for logo */
 @keyframes floatLogo {
   0% {
       transform: translateY(0);
@@ -57,16 +34,243 @@ button.large {
 }
 
 .logo {
-  width: 150px; /* Adjust the size as needed */
+  width: 150px;
   height: auto;
-  vertical-align: middle; /* Align with the text */
-  margin-right: 10px; /* Space between logo and text */
+  vertical-align: middle;
+  margin-right: 10px;
   animation: floatLogo 3s infinite ease-in-out;
 }
 
-/* Style the main title */
-h1 a {
-  color: #FFD700;
-  text-decoration: none;
+/* Container for scrolling effect */
+.scroll-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
 }
 
+/* Text section is scrollable (left side) */
+.text-sections {
+  width: 50%;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  padding: 40px;
+
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.text-sections::-webkit-scrollbar {
+  display: none;
+}
+
+/* Waving flag animation */
+@keyframes waveEffect {
+  0% {
+      transform: perspective(600px) rotateY(0deg);
+  }
+  25% {
+      transform: perspective(600px) rotateY(8deg);
+  }
+  50% {
+      transform: perspective(600px) rotateY(-8deg);
+  }
+  75% {
+      transform: perspective(600px) rotateY(4deg);
+  }
+  100% {
+      transform: perspective(600px) rotateY(0deg);
+  }
+}
+
+/* Initial state before animation */
+.text-content {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  scroll-snap-align: start;
+  padding: 40px;
+  opacity: 0;
+  transform: translateX(-50px); /* Move left initially */
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Apply animation when section becomes visible */
+.text-content.visible {
+  opacity: 1;
+  transform: translateX(0);
+  animation: waveEffect 1.5s ease-in-out;
+}
+
+/* Backgrounds for each section */
+.text-content:nth-child(1) {
+  background: rgba(0, 0, 128, 0.8); /* Semi-transparent Navy Blue */
+  color: white;
+}
+
+.text-content:nth-child(2) {
+  background: rgba(197, 10, 57, 0.8); /* Semi-transparent Red */
+  color: white;
+}
+
+.text-content:nth-child(3) {
+  background: rgba(15, 206, 114, 0.8); /* Semi-transparent Green */
+  color: white;
+}
+
+.text-content:nth-child(4) {
+  background: rgba(207, 129, 19, 0.8); /* Semi-transparent Orange */
+  color: white;
+}
+
+/* Shape that looks like a flag */
+.text-content {
+  background: rgba(0, 0, 128, 0.8);
+  color: white;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%);
+}
+
+/* Quiz section */
+
+/* Graph remains fixed (right side) */
+.graph-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Vega-Lite visualization */
+#epl {
+  width: 100%; /* Make it fill the container */
+  height: 100%; /* Adjust height to fit the container */
+}
+
+/* Downward Scroll Arrow */
+.scroll-arrow {
+  position: absolute;
+  bottom: 500px; /* Distance from bottom */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Bouncing Animation */
+@keyframes bounce {
+  0%, 100% {
+      transform: translateX(-50%) translateY(0);
+  }
+  50% {
+      transform: translateX(-50%) translateY(10px);
+  }
+}
+
+/* Hide arrow when scrolling */
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Quiz Section Styling */
+.quiz-container {
+  max-width: 800px;
+  margin: 50px auto;
+  background:rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+/* Icon Grid */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Quiz Icons */
+.quiz-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.quiz-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Question Section */
+.question-container {
+  margin-top: 20px;
+  font-size: 26px;
+}
+
+/* Answer Buttons */
+.answer-buttons {
+  margin-top: 10px;
+}
+
+.answer-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 5px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  background: #4682b4;
+  color: white;
+  transition: background 0.3s;
+}
+
+.answer-btn:hover {
+  background: #315a7a;
+}
+
+/* Feedback Styling */
+.feedback-container {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+  .graph-container {
+    width: 100%; /* Full width for smaller screens */
+    height: auto; /* Adjust height automatically */
+    position: static; /* Remove sticky positioning */
+  }
+
+  #epl {
+    width: 100%; /* Graph takes full width of the container */
+    height: 400px; /* Set a fixed height for smaller screens */
+  }
+}
+
+/* Mobile responsiveness for the whole layout */
+@media (max-width: 480px) {
+  .scroll-container {
+    flex-direction: column; /* Stack left and right containers vertically */
+  }
+
+  .text-sections {
+    width: 100%; /* Full width for text sections */
+    padding: 20px; /* Adjust padding */
+  }
+}

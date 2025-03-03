@@ -1,130 +1,127 @@
+
 // Load the CSV data
 const dataUrl = "CSE_442_Final_project.csv";
 
-// Fetch the data and embed the Vega-Lite visualizations
+// Define matchweek range for each section
+const matchweekRanges = [
+    { id: "section1", min: 1, max: 1 },
+    { id: "section2", min: 1, max: 9 },
+    { id: "section3", min: 1, max: 15 },
+    { id: "section5", min: 1, max: 37 },
+    { id: "section6", min: 1, max: 38 }
+];
+
 fetch(dataUrl)
     .then(response => response.text())
     .then(data => {
         const parsedData = d3.csvParse(data);
+        let currentMatchweek = 1; // Start from the first week
+        let isAnimating = false; // Prevent multiple animations at the same time
 
-        // Vega-Lite visualization specification
-        const epl = {
-            $schema: "https://vega.github.io/schema/vega-lite/v5.json",
-            description: "EPL 23/24 Team Rankings by Matchweek",
-            data: { values: parsedData },
-            params: [
-                {
-                    name: "Matchweek",
-                    value: 4, // Start at Matchweek 4
-                    bind: {
-                        input: "range",
-                        min: 4,
-                        max: 38,
-                        step: 1
-                    }
-                }
-            ],
-            transform: [{ filter: "datum.Played <= Matchweek" }],
-            encoding: {
-                x: {
-                    field: "Played",
-                    type: "quantitative",
-                    title: "Matchweek",
-                    scale: { domainMin: 1 },
-                    axis: { format: "d" }
-                },
-                y: {
-                    field: "Position",
-                    type: "quantitative",
-                    title: "Standing",
-                    scale: { domain: [1, 20], reverse: true },
-                    axis: { tickMinStep: 1, format: "d" }
-                },
-                color: {
-                    field: "Club",
-                    type: "nominal",
-                    title: "Team",
-                    scale: { scheme: "category20" }
-                },
-                tooltip: [
-                    { field: "Club", type: "nominal" },
-                    { field: "Played", type: "quantitative" },
-                    { field: "Position", type: "quantitative" }
-                ]
-            },
-            layer: [
-                {
-                    transform: [{ filter: "datum.Played == Matchweek" }],
-                    mark: { type: "image", width: 30, height: 30 },
-                    encoding: {
-                        x: { field: "Played", type: "quantitative" },
-                        y: { field: "Position", type: "quantitative" },
-                        url: { field: "Logo" }
-                    }
-                },
-                {
-                    mark: { type: "line", point: true },
-                    encoding: {
-                        x: { field: "Played", type: "quantitative" },
-                        y: { field: "Position", type: "quantitative" },
-                        color: { field: "Club", type: "nominal" }
-                    }
-                }
-            ],
-            width: 800,
-            height: 600,
-            title: "EPL 23/24 Team Rankings by Matchweek"
-        };
+        function animateGraph(targetWeek) {
+            if (currentMatchweek === targetWeek || isAnimating) return; // Prevent redundant animations
 
-        // Embed the visualization
-        vegaEmbed("#epl", epl).then(result => {
-            let currentWeek = 4; // Default start at matchweek 4
-            let maxWeek = 38;    // Maximum matchweek
-            let speed = 1500;    // Animation speed (1.5 seconds per step)
-            let interval = null; // Store interval for play/pause
-            let isPlaying = false; // Track if animation is running
+            isAnimating = true;
+            let step = targetWeek > currentMatchweek ? 1 : -1;
 
-            function autoPlay() {
-                if (currentWeek < maxWeek) {
-                    currentWeek++;
-                } else {
-                    currentWeek = 4; // Restart from week 4 (loop effect)
+            function stepAnimation() {
+                if (currentMatchweek === targetWeek) {
+                    isAnimating = false;
+                    return; // Stop when target is reached
                 }
-                result.view.signal("Matchweek", currentWeek).run();
+
+                currentMatchweek += step;
+                renderGraph(1, currentMatchweek); // Re-render with the new matchweek
+
+                setTimeout(stepAnimation, 350);
             }
 
-            function toggleAnimation() {
-                if (isPlaying) {
-                    clearInterval(interval);
-                    interval = null;
-                    document.getElementById("toggleButton").textContent = "▶ Play"; // Change to "Play"
-                } else {
-                    // Get the current value of Matchweek from the slider
-                    let slider = document.querySelector('input[type="range"]');
-                    currentWeek = parseInt(slider.value); // Update current week based on slider
+            stepAnimation();
+        }
 
-                    interval = setInterval(autoPlay, speed);
-                    document.getElementById("toggleButton").textContent = "⏸ Pause"; // Change to "Pause"
+        function renderGraph(minWeek, maxWeek) {
+            const epl = {
+                $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+                description: "EPL 23/24 Team Rankings by Matchweek",
+                background: "rgb(255, 255, 255)",
+                data: { values: parsedData },
+                params: [
+                    {
+                        name: "Matchweek",
+                        value: maxWeek,
+                        bind: {
+                            input: "range",
+                            min: 1,
+                            max: 38,
+                            step: 1
+                        }
+                    }
+                ],
+                transform: [{ filter: "datum.Played <= Matchweek" }],
+                encoding: {
+                    x: { field: "Played", type: "quantitative", title: "Matchweek" },
+                    y: { field: "Position", type: "quantitative", title: "League Position", scale: { domain: [1, 20], reverse: true } },
+                    color: { field: "Club", type: "nominal", title: "Team", scale: { scheme: "set2" } },
+                    tooltip: [
+                        { field: "Club", type: "nominal", title: "Team" },
+                        { field: "Played", type: "quantitative", title: "Matchweek" },
+                        { field: "Position", type: "quantitative", title: "Standing" }
+                    ]
+                },
+                layer: [
+                    {
+                        transform: [{ filter: "datum.Played == Matchweek" }],
+                        mark: { type: "image",  width: 30, height: 30 }, 
+                        encoding: {
+                            x: { field: "Played", type: "quantitative" },
+                            y: { field: "Position", type: "quantitative" },
+                            url: { field: "Logo" }
+                        }
+                    },
+                    {
+                        mark: { type: "line", point: true,  strokeWidth: 3 },
+                        encoding: {
+                            x: { field: "Played", type: "quantitative" },
+                            y: { field: "Position", type: "quantitative" },
+                            color: { field: "Club", type: "nominal" }
+                        }
+                    }
+                ],
+                width: Math.min(550, window.innerWidth * 0.4), // Responsive width
+                height: Math.min(800, window.innerHeight * 0.6), // Adjust height dynamically
+                title: {
+                    text: `EPL 23/24 Team Rankings - Matchweek ${maxWeek}`,
+                    fontSize: 20,
+                    anchor: "middle",
+                    color: "white"
                 }
-                isPlaying = !isPlaying; // Toggle play state
-            }
+            };
 
-            // Add event listener to toggle button
-            document.getElementById("toggleButton").addEventListener("click", toggleAnimation);
+            vegaEmbed("#epl", epl);
+        }
 
-            // Stop animation if user interacts with slider & update starting point
-            document.querySelector('input[type="range"]').addEventListener("input", () => {
-                clearInterval(interval);
-                interval = null;
-                isPlaying = false;
-                document.getElementById("toggleButton").textContent = "▶ Play"; // Reset to play button
-                currentWeek = parseInt(document.querySelector('input[type="range"]').value);
+        // Initial render with first matchweek range
+        renderGraph(1, 1);
+
+        // Intersection Observer to detect scrolling and update the graph
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const section = matchweekRanges.find(s => s.id === entry.target.id);
+                    if (section) {
+                        animateGraph(section.max);
+                    }
+                    entry.target.classList.add("visible");
+                }
             });
-        });
+        }, { threshold: 0.6 });
 
+        // Observe each section
+        matchweekRanges.forEach(section => {
+            const element = document.getElementById(section.id);
+            if (element) {
+                observer.observe(element);
+            }
+        });
     })
     .catch(error => console.error("Error loading CSV file:", error));
-
-
-    
-    
