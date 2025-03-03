@@ -81,6 +81,7 @@ fetch(dataUrl)
             let currentWeek = 4; // Start at matchweek 4
             let maxWeek = 38;    // Maximum matchweek
             let speed = 1500;    // Animation speed (1.5 seconds per step)
+            let interval = null; // Store interval for play/pause
 
             function autoPlay() {
                 if (currentWeek < maxWeek) {
@@ -91,17 +92,30 @@ fetch(dataUrl)
                 result.view.signal("Matchweek", currentWeek).run();
             }
 
-            // Start auto-play with an interval
-            let interval = setInterval(autoPlay, speed);
+            // Function to start animation
+            function startAnimation() {
+                if (!interval) { // Prevent multiple intervals
+                    interval = setInterval(autoPlay, speed);
+                }
+            }
+
+            // Function to stop animation
+            function stopAnimation() {
+                clearInterval(interval);
+                interval = null;
+            }
+
+            // Add event listeners to Play/Pause buttons
+            document.getElementById("playButton").addEventListener("click", startAnimation);
+            document.getElementById("pauseButton").addEventListener("click", stopAnimation);
 
             // OPTIONAL: Stop animation when user interacts with the slider
-            document.querySelector('input[type="range"]').addEventListener("input", () => {
-                clearInterval(interval); // Stop auto-play when manually adjusted
-            });
+            document.querySelector('input[type="range"]').addEventListener("input", stopAnimation);
         });
 
     })
     .catch(error => console.error("Error loading CSV file:", error));
+
 
     
     
