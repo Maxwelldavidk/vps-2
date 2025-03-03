@@ -42,7 +42,7 @@ button:active {
 /* If you want a fixed width and height */
 button.large {
   width: 200px;
-  height: 100px;
+  height: 90px;
 }
 @keyframes floatLogo {
   0% {

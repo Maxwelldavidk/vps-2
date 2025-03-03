@@ -78,10 +78,11 @@ fetch(dataUrl)
 
         // Embed the visualization
         vegaEmbed("#epl", epl).then(result => {
-            let currentWeek = 4; // Start at matchweek 4
+            let currentWeek = 4; // Default start at matchweek 4
             let maxWeek = 38;    // Maximum matchweek
             let speed = 1500;    // Animation speed (1.5 seconds per step)
             let interval = null; // Store interval for play/pause
+            let isPlaying = false; // Track if animation is running
 
             function autoPlay() {
                 if (currentWeek < maxWeek) {
@@ -92,25 +93,33 @@ fetch(dataUrl)
                 result.view.signal("Matchweek", currentWeek).run();
             }
 
-            // Function to start animation
-            function startAnimation() {
-                if (!interval) { // Prevent multiple intervals
+            function toggleAnimation() {
+                if (isPlaying) {
+                    clearInterval(interval);
+                    interval = null;
+                    document.getElementById("toggleButton").textContent = "▶ Play"; // Change to "Play"
+                } else {
+                    // Get the current value of Matchweek from the slider
+                    let slider = document.querySelector('input[type="range"]');
+                    currentWeek = parseInt(slider.value); // Update current week based on slider
+
                     interval = setInterval(autoPlay, speed);
+                    document.getElementById("toggleButton").textContent = "⏸ Pause"; // Change to "Pause"
                 }
+                isPlaying = !isPlaying; // Toggle play state
             }
 
-            // Function to stop animation
-            function stopAnimation() {
+            // Add event listener to toggle button
+            document.getElementById("toggleButton").addEventListener("click", toggleAnimation);
+
+            // Stop animation if user interacts with slider & update starting point
+            document.querySelector('input[type="range"]').addEventListener("input", () => {
                 clearInterval(interval);
                 interval = null;
-            }
-
-            // Add event listeners to Play/Pause buttons
-            document.getElementById("playButton").addEventListener("click", startAnimation);
-            document.getElementById("pauseButton").addEventListener("click", stopAnimation);
-
-            // OPTIONAL: Stop animation when user interacts with the slider
-            document.querySelector('input[type="range"]').addEventListener("input", stopAnimation);
+                isPlaying = false;
+                document.getElementById("toggleButton").textContent = "▶ Play"; // Reset to play button
+                currentWeek = parseInt(document.querySelector('input[type="range"]').value);
+            });
         });
 
     })
