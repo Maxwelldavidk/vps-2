@@ -1,6 +1,6 @@
-/* General styling */
-body {
-  background-image: url('bg.jpg.webp'); /* Main background */
+ /* General styling */
+ body {
+  background-image: url('bg.jpg.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -22,17 +22,10 @@ header {
 
 /* Floating effect for logo */
 @keyframes floatLogo {
-  0% {
-      transform: translateY(0);
-  }
-  50% {
-      transform: translateY(-10px);
-  }
-  100% {
-      transform: translateY(0);
-  }
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
 }
-
 .logo {
   width: 150px;
   height: auto;
@@ -41,7 +34,7 @@ header {
   animation: floatLogo 3s infinite ease-in-out;
 }
 
-/* Container for scrolling effect */
+/* Scrolling container for text and graph */
 .scroll-container {
   display: flex;
   height: 100vh;
@@ -49,43 +42,26 @@ header {
   position: relative;
 }
 
-/* Text section is scrollable (left side) */
+/* Text sections styling */
 .text-sections {
   width: 50%;
   height: 100vh;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   padding: 40px;
-
-  /* Hide scrollbar */
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-
-.text-sections::-webkit-scrollbar {
-  display: none;
-}
+.text-sections::-webkit-scrollbar { display: none; }
 
 /* Waving flag animation */
 @keyframes waveEffect {
-  0% {
-      transform: perspective(600px) rotateY(0deg);
-  }
-  25% {
-      transform: perspective(600px) rotateY(8deg);
-  }
-  50% {
-      transform: perspective(600px) rotateY(-8deg);
-  }
-  75% {
-      transform: perspective(600px) rotateY(4deg);
-  }
-  100% {
-      transform: perspective(600px) rotateY(0deg);
-  }
+  0% { transform: perspective(600px) rotateY(0deg); }
+  25% { transform: perspective(600px) rotateY(8deg); }
+  50% { transform: perspective(600px) rotateY(-8deg); }
+  75% { transform: perspective(600px) rotateY(4deg); }
+  100% { transform: perspective(600px) rotateY(0deg); }
 }
-
-/* Initial state before animation */
 .text-content {
   height: 100vh;
   display: flex;
@@ -95,48 +71,46 @@ header {
   scroll-snap-align: start;
   padding: 40px;
   opacity: 0;
-  transform: translateX(-50px); /* Move left initially */
+  transform: translateX(-50px);
   transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
-
-/* Apply animation when section becomes visible */
 .text-content.visible {
   opacity: 1;
   transform: translateX(0);
   animation: waveEffect 1.5s ease-in-out;
 }
-
-/* Backgrounds for each section */
-.text-content:nth-child(1) {
-  background: rgba(0, 0, 128, 0.8); /* Semi-transparent Navy Blue */
-  color: white;
-}
-
-.text-content:nth-child(2) {
-  background: rgba(197, 10, 57, 0.8); /* Semi-transparent Red */
-  color: white;
-}
-
-.text-content:nth-child(3) {
-  background: rgba(15, 206, 114, 0.8); /* Semi-transparent Green */
-  color: white;
-}
-
-.text-content:nth-child(4) {
-  background: rgba(207, 129, 19, 0.8); /* Semi-transparent Orange */
-  color: white;
-}
-
-/* Shape that looks like a flag */
+/* Flag-like background for text sections */
 .text-content {
-  background: rgba(0, 0, 128, 0.8);
+  background: rgba(12, 177, 232, 0.8);
   color: white;
   clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%);
 }
 
-/* Quiz section */
+/* Scroll Arrow Styling */
+.scroll-arrow {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+  transition: opacity 0.5s ease-in-out;
+}
 
-/* Graph remains fixed (right side) */
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Different Arrow Colors for Each Section */
+.text-content:nth-child(1) .scroll-arrow { color: #FFD700; }  /* Gold */
+.text-content:nth-child(2) .scroll-arrow { color: #FF4500; }  /* Orange-Red */
+.text-content:nth-child(3) .scroll-arrow { color: #32CD32; }  /* Lime Green */
+.text-content:nth-child(4) .scroll-arrow { color: #FF69B4; }  /* Hot Pink */
+.text-content:nth-child(5) .scroll-arrow { color: #1E90FF; }  /* Dodger Blue */
+
+/* Graph container styling */
 .graph-container {
   position: sticky;
   top: 0;
@@ -146,53 +120,21 @@ header {
   align-items: center;
   justify-content: center;
 }
-
-/* The Vega-Lite visualization */
 #epl {
-  width: 100%; /* Make it fill the container */
-  height: 100%; /* Adjust height to fit the container */
+  width: 100%;
+  height: 100%;
 }
 
-/* Downward Scroll Arrow */
-.scroll-arrow {
-  position: absolute;
-  bottom: 500px; /* Distance from bottom */
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 30px;
-  color: white;
-  cursor: pointer;
-  animation: bounce 1.5s infinite;
-  transition: opacity 0.5s ease-in-out;
-}
-
-/* Bouncing Animation */
-@keyframes bounce {
-  0%, 100% {
-      transform: translateX(-50%) translateY(0);
-  }
-  50% {
-      transform: translateX(-50%) translateY(10px);
-  }
-}
-
-/* Hide arrow when scrolling */
-.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-/* Quiz Section Styling */
+/* Quiz Section styling */
 .quiz-container {
   max-width: 800px;
   margin: 50px auto;
-  background:rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.6);
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
-
-/* Icon Grid */
 .icon-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -200,8 +142,6 @@ header {
   justify-content: center;
   padding: 20px;
 }
-
-/* Quiz Icons */
 .quiz-icon {
   width: 80px;
   height: 80px;
@@ -209,22 +149,9 @@ header {
   cursor: pointer;
   transition: transform 0.2s ease-in-out;
 }
-
-.quiz-icon:hover {
-  transform: scale(1.1);
-}
-
-/* Question Section */
-.question-container {
-  margin-top: 20px;
-  font-size: 26px;
-}
-
-/* Answer Buttons */
-.answer-buttons {
-  margin-top: 10px;
-}
-
+.quiz-icon:hover { transform: scale(1.1); }
+.question-container { margin-top: 20px; font-size: 26px; }
+.answer-buttons { margin-top: 10px; }
 .answer-btn {
   padding: 10px 20px;
   font-size: 16px;
@@ -236,41 +163,122 @@ header {
   color: white;
   transition: background 0.3s;
 }
+.answer-btn:hover { background: #315a7a; }
+.feedback-container { margin-top: 20px; font-size: 24px; font-weight: bold; }
 
-.answer-btn:hover {
-  background: #315a7a;
-}
-
-/* Feedback Styling */
-.feedback-container {
-  margin-top: 20px;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-
-/* Responsive Design for Smaller Screens */
+/* Responsive adjustments */
 @media (max-width: 768px) {
   .graph-container {
-    width: 100%; /* Full width for smaller screens */
-    height: auto; /* Adjust height automatically */
-    position: static; /* Remove sticky positioning */
+    width: 100%;
+    height: auto;
+    position: static;
   }
-
-  #epl {
-    width: 100%; /* Graph takes full width of the container */
-    height: 400px; /* Set a fixed height for smaller screens */
-  }
+  #epl { width: 100%; height: 400px; }
+}
+@media (max-width: 480px) {
+  .scroll-container { flex-direction: column; }
+  .text-sections { width: 100%; padding: 20px; }
 }
 
-/* Mobile responsiveness for the whole layout */
-@media (max-width: 480px) {
-  .scroll-container {
-    flex-direction: column; /* Stack left and right containers vertically */
-  }
 
-  .text-sections {
-    width: 100%; /* Full width for text sections */
-    padding: 20px; /* Adjust padding */
-  }
+/* --- Soccer Field Styling --- */
+.soccer-container {
+  position: relative;
+  width: 800px;
+  margin: auto;
+}
+.soccer-field {
+  width: 100%;
+  height: auto;
+}
+/* Starting XI players */
+.player {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.player:hover { transform: scale(1.1); }
+/* Substitutes (stacked to the right) */
+.substitutes {
+  position: absolute;
+  top: 50px;
+  right: -100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.substitute {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+
+
+
+
+
+
+
+/* Fullscreen dark overlay */
+#detailed-soccer-view {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8); /* Semi-transparent black */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Box for player image and details */
+.player-info-box {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Player Image */
+.detailed-player-image {
+  width: 150px;
+  height: auto;
+  border-radius: 10px;
+  margin-right: 20px;
+}
+
+/* Player Stats Text */
+.player-stats-text {
+  color: white;
+  font-size: 18px;
+}
+
+/* Transparent White Box for Stats */
+.stats-container {
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Back Button */
+.back-button {
+  background: #4682b4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 18px;
 }
