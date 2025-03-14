@@ -9,7 +9,7 @@ const players = [
     position: "Goalkeeper",
     nationality: "Brazil",
     imgSrc: "players/Ederson.png",
-    positionCoords: { top: "80%", left: "50%" },
+    positionCoords: { top: "85%", left: "47%" },
     stats: [33, 0, 0, 5, 0]
   },
   {
@@ -19,7 +19,7 @@ const players = [
     position: "Defender",
     nationality: "England",
     imgSrc: "players/Kyle Walker.png",
-    positionCoords: { top: "70%", left: "20%" },
+    positionCoords: { top: "67%", left: "10%" },
     stats: [32, 0, 4, 2, 0]
   },
   {
@@ -29,7 +29,7 @@ const players = [
     position: "Defender",
     nationality: "Portugal",
     imgSrc: "players/Ruben Dias.png",
-    positionCoords: { top: "70%", left: "50%" },
+    positionCoords: { top: "70%", left: "60%" },
     stats: [30, 0, 0, 0, 0]
   },
   {
@@ -39,7 +39,7 @@ const players = [
     position: "Defender",
     nationality: "Netherlands",
     imgSrc: "players/Nathan Ake.png",
-    positionCoords: { top: "70%", left: "80%" },
+    positionCoords: { top: "67%", left: "85%" },
     stats: [29, 2, 2, 0, 0]
   },
   {
@@ -49,7 +49,7 @@ const players = [
     position: "Defender",
     nationality: "Croatia",
     imgSrc: "players/Josko Gvardiol.png",
-    positionCoords: { top: "60%", left: "35%" },
+    positionCoords: { top: "70%", left: "35%" },
     stats: [28, 4, 1, 3, 0]
   },
   {
@@ -59,18 +59,8 @@ const players = [
     position: "Midfielder",
     nationality: "Spain",
     imgSrc: "players/Rodri.png",
-    positionCoords: { top: "50%", left: "50%" },
+    positionCoords: { top: "45%", left: "25%" },
     stats: [34, 8, 9, 8, 1]
-  },
-  {
-    name: "Mateo Kovacic",
-    number: 8,
-    birthday: "May 6, 1994",
-    position: "Midfielder",
-    nationality: "Croatia",
-    imgSrc: "players/Mateo Kovacic.png",
-    positionCoords: { top: "50%", left: "70%" },
-    stats: [30, 1, 0, 4, 0]
   },
   {
     name: "Bernardo Silva",
@@ -79,18 +69,8 @@ const players = [
     position: "Midfielder",
     nationality: "Portugal",
     imgSrc: "players/Bernando Silva.png",
-    positionCoords: { top: "40%", left: "40%" },
+    positionCoords: { top: "45%", left: "70%" },
     stats: [33, 6, 9, 8, 0]
-  },
-  {
-    name: "Phil Foden",
-    number: 47,
-    birthday: "May 28, 2000",
-    position: "Midfielder",
-    nationality: "England",
-    imgSrc: "players/Phil Foden.png",
-    positionCoords: { top: "40%", left: "60%" },
-    stats: [35, 19, 8, 2, 0]
   },
   {
     name: "Kevin De Bruyne",
@@ -99,8 +79,28 @@ const players = [
     position: "Midfielder",
     nationality: "Belgium",
     imgSrc: "players/Kevin De Bruyne.png",
-    positionCoords: { top: "30%", left: "50%" },
+    positionCoords: { top: "47%", left: "48%"},
     stats: [18, 4, 10, 2, 0]
+  },
+  {
+    name: "Phil Foden",
+    number: 47,
+    birthday: "May 28, 2000",
+    position: "Midfielder",
+    nationality: "England",
+    imgSrc: "players/Phil Foden.png",
+    positionCoords: { top: "25%", left: "17%" },
+    stats: [35, 19, 8, 2, 0]
+  },
+  {
+    name: "Julian Alvarez",
+    number: 19,
+    birthday: "January 31, 2000",
+    position: "Forward",
+    nationality: "Argentina",
+    imgSrc: "players/Julian Alvares.png",
+    positionCoords: { top: "25%", left: "75%" },
+    stats: [36, 11, 9, 0, 0]
   },
   {
     name: "Erling Haaland",
@@ -109,7 +109,7 @@ const players = [
     position: "Forward",
     nationality: "Norway",
     imgSrc: "players/Erling Haaland.png",
-    positionCoords: { top: "20%", left: "50%" },
+    positionCoords: { top: "20%", left: "48%" },
     stats: [31, 27, 5, 1, 0]
   }
 ];
@@ -117,13 +117,13 @@ const players = [
 // Substitute Players
 const substitutes = [
   {
-    name: "Julian Alvarez",
-    number: 19,
-    birthday: "January 31, 2000",
-    position: "Forward",
-    nationality: "Argentina",
-    imgSrc: "players/Julian Alvares.png",
-    stats: [36, 11, 9, 0, 0]
+    name: "Mateo Kovacic",
+    number: 8,
+    birthday: "May 6, 1994",
+    position: "Midfielder",
+    nationality: "Croatia",
+    imgSrc: "players/Mateo Kovacic.png",
+    stats: [30, 1, 0, 4, 0]
   },
   {
     name: "Jack Grealish",
