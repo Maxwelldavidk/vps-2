@@ -1,410 +1,163 @@
-/* General styling */
-body {
-  background-image: url('bg.jpg.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  font-family: Arial, sans-serif;
-  color: white;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Visualizing a Premier League Season 23-24</title>
+  <!-- D3.js and Vega-Lite -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <!-- Chart.js for bar charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <a href=".">
+        <img src="Premier_League_3D_logo.webp" alt="EPL Logo" class="logo">
+      </a>
+    </h1>
+    <h2>Experience Manchester City's Historic Four-Year Championship Run</h2>
+  </header>
+
+  <!-- Scrolling Section: Text & Line Graph -->
+  <div class="scroll-container">
+    <div class="text-sections">
+      <section class="text-content" id="section1">
+        <!-- <h2>Introduction</h2> -->
+
+        <h2>Setting the Stage for History</h2>
+
+        <p><strong>What does it take to dominate English football for four straight years?</strong> In a league as competitive as the Premier League, <strong>no team had ever won four consecutive titles</strong>.</p>
+        
+        <p>But their journey was anything but predictable. <strong>Each season presented a different battle</strong>—from sluggish starts to dominant streaks, all while facing relentless competition and nail-biting finishes.</p>
+        
+        <p>As we relive key moments from City’s previous three title-winning seasons, we’ll contrast them with where they stood at the same point in their <strong>2023-24 campaign</strong>—their fourth consecutive championship—<strong>shown in real time on the graph to the right</strong>.</p>
+        
+        <p><strong>Scroll down on the blue panel to begin</strong>, and discover how City’s four-year reign unfolded.</p>
+        
+        <div class="scroll-arrow">↓</div>
+      </section>
+      <section class="text-content" id="section2">
+
+        <!-- <h2>A Good Start for the 23/24 Season!</h2> -->
+        <h2>A Promising Start to 2023-24</h2>
+        <!-- <p>Did you know? During week nine of the 20/21 season (their first championship) Manchester City was in 13th place!</p>
+        <p>Hover over the logo of Manchester City on the right to see where they were during week 9 of 23/24. As a bonus, locate the team in 13th place.</p> -->
+
+        <p><strong>Did you know?</strong> During <strong>week nine</strong> of the <strong>2020-21 season</strong>—their first of four consecutive titles—Manchester City sat in <strong>13th place</strong>. No one would have predicted they would go on to win the <strong>Premier League</strong>, let alone accomplish a historic feat over the next four years. But December of that year marked a turning point, as they launched an <strong>incredible 21-game winning streak</strong> that culminated in a <strong>championship</strong>.</p>
+
+<p>Now, fast forward to <strong>week nine</strong> of the <strong>2023-24 season</strong> (shown in graph to the right)—<strong>a very different story</strong>. While not in first, City shows they are a force to be reckoned with right off the bat. <strong>Hover over Manchester City's logo on the right</strong> to compare their position with where they stood in <strong>2020-21</strong>. As a fun extra, hover over the 13th-place team—<strong>who's struggling now?</strong></p>
+
+
+        <div class="scroll-arrow">↓</div>
+      </section>
+      <section class="text-content" id="section3">
+        <!-- <h2>But Not a Great One!</h2> -->
+        <h2>A Bump in the Road</h2>
+        <!-- <p>Manchester City fell to fourth place during week 15 of the 23/24 season (shown right).</p>
+        <p>However, at the same point during the 21/22 season (their second consecutive championship) Manchester City remained in first, and astonishingly, never relinquished the top spot for the remainder of that season.</p>
+     -->
+
+     <p>By<strong> week 15</strong> of the <strong>2023-24 season</strong>, City had fallen to fourth place (shown right)—<strong>less than ideal for a team chasing history.</strong></p>
+
+<p>But a look back at the <strong>2021-22 season</strong>, their second consecutive title, paints a very different picture. During <strong>week 15 of 2021-22</strong>, Manchester City had climbed to first place—<strong>a position they never let go of for the rest of the season.</strong></p>
+
+<p>However, that season was not as easy as that statistic might suggest. On the final day of the season, City trailed 2-0 to Aston Villa—<strong>just 20 minutes away from losing the title.</strong> But in a stunning turn of events, they <strong>scored three goals in five minutes</strong> to secure the trophy. Those three miracle goals remain one of the most dramatic endings in Premier League history.</p>
 
 
 
-/* Header styling */
-header {
-  background: rgba(0, 0, 0, 0.6);
-  padding: 20px;
-  border-bottom: 3px solid #FFD700;
-  text-align: center;
-}
+        <div class="scroll-arrow">↓</div>
+      </section>
+      <section class="text-content" id="section5">
+        <!-- <h2>With Another Nail Biting Finish!</h2> -->
+        <h2>Down to the Wire… Again</h2>
+        <p>During the second-to-last week of the <strong>2023-24 season</strong> (shown right), Manchester City was yet again in another must-win situation, with <strong>less than a one-game lead over Arsenal</strong>. The equation was simple: <strong>win and make history, or don't and lose that chance—possibly forever</strong>.</p>
 
-/* Floating effect for logo */
-@keyframes floatLogo {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0); }
-}
-.logo {
-  width: 150px;
-  height: auto;
-  vertical-align: middle;
-  margin-right: 10px;
-  animation: floatLogo 3s infinite ease-in-out;
-}
+        <p>This was a stark contrast to <strong>2022-23</strong>, where Manchester City won the league with a comfortable eight-point cushion. However, that season too was no cakewalk. Arsenal led the league for a historic 248 days—the <strong>longest ever for a team that did not win the title</strong>.</p>
+        
+        <p>Fast forward to 2023-24, and City once again face a tense final week. Can they hold on, <strong>or will history slip through their fingers?</strong></p>
+        
+        <div class="scroll-arrow">↓</div>
+      </section>
+      <section class="text-content" id="section6">
 
-/* Scrolling container for text and graph */
-.scroll-container {
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
-  position: relative;
-}
 
-/* Text sections styling */
-.text-sections {
-  width: 50%;
-  height: 100vh;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-  padding: 40px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.text-sections::-webkit-scrollbar { display: none; }
+        <h2>History Is Made</h2>
 
-/* Waving flag animation */
-@keyframes waveEffect {
-  0% { transform: perspective(600px) rotateY(0deg); }
-  25% { transform: perspective(600px) rotateY(8deg); }
-  50% { transform: perspective(600px) rotateY(-8deg); }
-  75% { transform: perspective(600px) rotateY(4deg); }
-  100% { transform: perspective(600px) rotateY(0deg); }
-}
-/* .text-content {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: left;
-  scroll-snap-align: start;
-  padding: 40px;
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-} */
-/* 
-.text-content {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start; 
-  padding-top: 220px; 
-  text-align: left;
-  scroll-snap-align: start;
-  padding-left: 40px; 
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-} */
+<p>When the whistle blew on the last match of the <strong>2023-24 season</strong>, Manchester City had done it—they became <strong>the first team in Premier League history to win four consecutive titles</strong>. What made this even more impressive was just how distinct all four of these championships were, with each containing their own unique battles and challenges.</p>
 
-.text-content {
-  min-height: 65vh; 
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding-top: 200px; 
-  text-align: left;
-  scroll-snap-align: start;
-  padding-left: 40px;
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
+<p>In <strong>2020-21</strong>, they fought back from a <strong>slow start</strong>. In <strong>2021-22</strong>, they controlled the league but still narrowly avoided defeat. In <strong>2022-23</strong>, they hunted down a runaway Arsenal. And now, in <strong>2023-24</strong>, they proved that even under historical pressure, they could still find a way to prevail.</p>
 
-.text-content:last-child {
-  min-height: 80vh; /* Make sure it takes up enough space */
-  padding-bottom: 100px; /* Adds extra spacing at bottom */
-  align-items: flex-start; /* Ensure content aligns well */
-}
+<p>Their record-breaking feat cemented them as <strong>one of the greatest teams in football history</strong>, and their era of success will be remembered not just for the trophies, <strong>but for how they won them</strong>—with resiliency, and an ability to always rise to the occasion.</strong></p>
 
-.text-content:last-child .scroll-arrow {
-  bottom: 30px; /* Moves arrow lower for better alignment */
-  position: absolute;
-  color: white !important;
-}
+<p><strong>(Move your mouse outside of the blue panel to scroll for further interactive features!)</strong></p>
 
 
 
+        <div class="scroll-arrow">↓</div>
+      </section>
+    </div>
+    <!-- <div class="graph-container">
+      <div id="epl"></div>
+    </div> -->
 
+    <div class="graph-container">
+      <h2 class="graph-title">2023-24 Premier League Season</h2>
+      <div id="epl"></div>
+    </div>
 
-.text-content.visible {
-  opacity: 1;
-  transform: translateX(0);
-  animation: waveEffect 1.5s ease-in-out;
-}
-/* Flag-like background for text sections */
-.text-content {
-  background: rgba(12, 177, 232, 0.8);
-  color: white;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%);
-}
+  </div>
 
-/* Scroll Arrow Styling */
-.scroll-arrow {
-  color: white !important;
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 30px;
-  cursor: pointer;
-  animation: bounce 1.5s infinite;
-  transition: opacity 0.5s ease-in-out;
-}
+<!-- Write-up Section Above Soccer Field -->
+<div class="soccer-writeup-top">
+  <h2>Building Greatness: The Players Behind Manchester City’s Success</h2>
+  Trophies aren’t won by luck or chance. They’re built through hard work, teamwork, and moments of individual brilliance. Over Manchester City’s remarkable four-year title run, it was the players who made the difference. From Erling Haaland’s ruthless finishing to Kevin De Bruyne’s magical passes and Kyle Walker’s lightning-fast recoveries, each player brought something unique to the table. This is about them—the players who made it happen.</p>
+  <p><strong>Explore the Field</strong><br>
+    Below is the pitch where it all unfolded. Click on any player to learn more about their role and stats in the team’s success. Dive into their contributions, from goals and assists to games played and disciplinary records, and see how they shaped Manchester City’s legacy.
+</p>
+</div>
 
+  <!-- Soccer Field Section -->
+  <div class="soccer-container">
+    <img src="Soccer_Field4.png" alt="Soccer Field" class="soccer-field">
+    <div id="players"></div>
+    <div id="substitutes" class="substitutes"></div>
+    <!-- Detailed Soccer View Overlay (initially hidden) -->
+    <div id="detailed-soccer-view" class="detailed-view hidden"></div>
+  </div>
 
+  <!-- Quiz Section -->
+  <div class="quiz-container">
+    <h1>Premier League Trivia</h1>
+    <p>Click on an image to play True or False!</p>
+    <!-- Icon Grid -->
+    <div id="icon-grid" class="icon-grid"></div>
+    <!-- Question Section -->
+    <div id="question-container" class="question-container">
+      <p id="question">Click an image to start!</p>
+      <div class="answer-buttons">
+        <button id="true-btn" class="answer-btn">True</button>
+        <button id="false-btn" class="answer-btn">False</button>
+      </div>
+    </div>
+    <!-- Feedback Section -->
+    <div id="feedback" class="feedback-container"></div>
+  </div>
 
+  <canvas id="player-stats-chart"></canvas>
 
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(10px); }
-}
-
-/* Different Arrow Colors for Each Section */
-.text-content:nth-child(1) .scroll-arrow { color: #FFD700; }  /* Gold */
-.text-content:nth-child(2) .scroll-arrow { color: #FF4500; }  /* Orange-Red */
-.text-content:nth-child(3) .scroll-arrow { color: #32CD32; }  /* Lime Green */
-.text-content:nth-child(4) .scroll-arrow { color: #FF69B4; }  /* Hot Pink */
-.text-content:nth-child(5) .scroll-arrow { color: #1E90FF; }  /* Dodger Blue */
-
-/* Graph container styling */
-/* .graph-container {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-} */
-
-.graph-container {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 50%;
-  display: flex;
-  flex-direction: column;  
-  align-items: center;  
-  justify-content: flex-start; 
-  text-align: center;
-}
-
-.graph-title {
-  text-align: center;
-  font-size: 24px;
-  color: white; 
-  background: rgba(0, 0, 0, 0.7); 
-  padding: 10px 20px; 
-  border-radius: 8px; 
-  display: inline-block;
-  margin-bottom: 15px; 
-}
+  <!-- Include JavaScript Files -->
+  <script src="main.js"></script>
+  <script src="script.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>
 
 
 
 
-
-#epl {
-  width: 100%;
-  height: 100%;
-}
-
-/* Quiz Section styling */
-.quiz-container {
-  max-width: 800px;
-  margin: 50px auto;
-  background: rgba(0,0,0,0.6);
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-.icon-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  justify-content: center;
-  padding: 20px;
-}
-.quiz-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform 0.2s ease-in-out;
-}
-.quiz-icon:hover { transform: scale(1.1); }
-.question-container { margin-top: 20px; font-size: 26px; }
-.answer-buttons { margin-top: 10px; }
-.answer-btn {
-  padding: 10px 20px;
-  font-size: 16px;
-  margin: 5px;
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
-  background: #4682b4;
-  color: white;
-  transition: background 0.3s;
-}
-.answer-btn:hover { background: #315a7a; }
-.feedback-container { margin-top: 20px; font-size: 24px; font-weight: bold; }
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .graph-container {
-    width: 100%;
-    height: auto;
-    position: static;
-  }
-  #epl { width: 100%; height: 400px; }
-}
-@media (max-width: 480px) {
-  .scroll-container { flex-direction: column; }
-  .text-sections { width: 100%; padding: 20px; }
-}
-
-/* --- Soccer Field Styling --- */
-.soccer-container {
-  position: relative;
-  width: 800px;
-  margin: auto;
-}
-.soccer-field {
-  width: 100%;
-  height: auto;
-}
-/* Starting XI players */
-.player {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-.player:hover { transform: scale(1.1); }
-/* Substitutes (stacked to the right) */
-.substitutes {
-  position: absolute;
-  top: 50px;
-  right: -100px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
-  border: 2px solid white;
-}
-
-.substitute {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
-
-/* Fullscreen dark overlay */
-#detailed-soccer-view {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.8); /* Semi-transparent black */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-/* Box for player image and details */
-.player-info-box {
-  display: flex;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
-  padding: 20px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-/* Player Image */
-.detailed-player-image {
-  width: 150px;
-  height: auto;
-  border-radius: 10px;
-  margin-right: 20px;
-}
-
-/* Player Stats Text */
-.player-stats-text {
-  color: white;
-  font-size: 18px;
-}
-
-/* Transparent White Box for Stats */
-.stats-container {
-  background: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
-  padding: 20px;
-  border-radius: 10px;
-}
-
-/* Back Button */
-.back-button {
-  background: #4682b4;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  margin-bottom: 20px;
-  cursor: pointer;
-  border-radius: 5px;
-  font-size: 18px;
-}
-
-
-/*For the statswrite up*/
-.soccer-writeup-top {
-  background: rgba(0, 0, 0, 0.6);
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  margin: 20px auto;
-  max-width: 800px;
-  line-height: 1.8;
-  font-family: 'Arial', sans-serif;
-  color: #ffffff;
-}
-
-.soccer-writeup-top h2 {
-  font-size: 2.2rem;
-  color: #ffffff;
-  margin-bottom: 20px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.soccer-writeup-top p{
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-  color: #ffffff;
-}
-
-.soccer-writeup-top strong{
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .soccer-writeup-top{
-    padding: 20px;
-    margin: 15px;
-  }
-
-  .soccer-writeup-top h2 {
-    font-size: 1.8rem;
-  }
-
-  .soccer-writeup-top p{
-    font-size: 1rem;
-  }
-}
