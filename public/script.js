@@ -273,7 +273,7 @@ function displaySoccerDetailedStats(player) {
       <h2>${player.name}</h2>
       <p><strong>Number:</strong> ${player.number || "N/A"}</p>
       <p><strong>Position:</strong> ${player.position || "N/A"}</p>
-      <p><strong>Birthday:</strong> ${player.birthday || "N/A"}</p>
+      <p><strong>Date of Birth:</strong> ${player.birthday || "N/A"}</p>
       <p><strong>Nationality:</strong> ${player.nationality || "N/A"}</p>
   `;
 
