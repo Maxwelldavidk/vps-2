@@ -128,7 +128,7 @@ header {
 }
 /* Flag-like background for text sections */
 .text-content {
-  background: rgba(12, 177, 232, 0.8);
+  background: rgba(12, 177, 232, 0.95);
   color: white;
   clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%);
 }
