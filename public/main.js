@@ -55,7 +55,53 @@ fetch(dataUrl)
         encoding: {
           x: { field: "Played", type: "quantitative", title: "Matchweek" },
           y: { field: "Position", type: "quantitative", title: "League Position", scale: { domain: [1, 20], reverse: true } },
-          color: { field: "Club", type: "nominal", title: "Team", scale: { scheme: "set2" } },
+
+
+          //  color: { field: "Club", type: "nominal", title: "Team", scale: { scheme: "set2" } },
+
+
+          // color: {
+          //   field: "Club",
+          //   type: "nominal",
+          //   title: "Team",
+          //   scale: {
+          //     domain: ["Manchester City"],
+          //     range: ["blue"]
+          //   },
+          //   condition: {
+          //     test: "datum.Club !== 'Manchester City'",
+          //     value: "lightgray"
+          //   }
+          // },
+          
+          color: {
+            field: "Club",
+            type: "nominal",
+            title: "Team",
+            scale: {
+              domain: ["Manchester City"].concat(
+                ["Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton And Hove Albion", 
+                "Burnley", "Chelsea", "Crystal Palace", "Everton", "Fulham", "Liverpool", 
+                "Luton Town", "Manchester United", "Newcastle United", "Nottingham Forest", 
+                "Sheffield United", "Tottenham Hotspur", "West Ham United", "Wolverhampton Wanderers"]
+              ),
+              // range: ["#1DA1F2"].concat(new Array(19).fill("lightgray")) // City in official blue, others gray
+              range: ["rgba(12, 177, 232, 1)"].concat(new Array(19).fill("lightgray")) // City is fully blue, others gray
+            },
+            legend: { title: "Team" } // Ensures legend stays visible
+          },
+          opacity: {
+            condition: {
+              test: "datum.Club === 'Manchester City'",
+              value: 1 // Keeps Manchester City's line fully visible
+            },
+            value: 0.3 // Makes all other teams semi-transparent
+          },
+          
+          
+          
+
+          
           tooltip: [
             { field: "Club", type: "nominal", title: "Team" },
             { field: "Played", type: "quantitative", title: "Matchweek" },
@@ -116,3 +162,4 @@ fetch(dataUrl)
       }
     });
   });
+
