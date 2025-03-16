@@ -163,3 +163,25 @@ fetch(dataUrl)
     });
   });
 
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const audioButton = document.getElementById("play-audio");
+    const audioClip = document.getElementById("audio-clip");
+
+    if (audioButton && audioClip) {
+        audioButton.addEventListener("click", function () {
+            if (audioClip.paused) {
+                audioClip.play();
+                audioButton.textContent = "⏸ Pause Audio";
+            } else {
+                audioClip.pause();
+                audioButton.textContent = "🔊 Play Audio";
+            }
+        });
+
+        audioClip.addEventListener("ended", function () {
+            audioButton.textContent = "🔊 Play Audio";
+        });
+    }
+});
+
