@@ -171,25 +171,31 @@ updateQuestion(0);
 
 
 // Fireworks Effect - Simple & Clean Implementation
+// Fireworks Effect - Larger Canvas
+// Fireworks Effect - Fade Away
 function createFireworks(x, y) {
-    console.log("Fireworks function called at:", x, y);
+    console.log(" Fireworks function called at:", x, y);
 
     // Create the fireworks canvas
     const canvas = document.createElement("canvas");
     canvas.classList.add("fireworks-canvas");
     document.body.appendChild(canvas);
 
-    // Set size & position
+    //  Set the size of the canvas (adjust as needed)
+    const canvasSize = 1200;
+    canvas.width = canvasSize;
+    canvas.height = canvasSize;
+
+    // Adjust positioning to keep it centered
     canvas.style.position = "absolute";
-    canvas.style.left = `${x - 100}px`; // Center it based on 200px width
-    canvas.style.top = `${y - 100}px`;
-    canvas.width = 200;
-    canvas.height = 200;
+    canvas.style.left = `${x - canvasSize / 2}px`;
+    canvas.style.top = `${y - canvasSize / 2}px`;
     canvas.style.zIndex = "9999";
     canvas.style.pointerEvents = "none";
     canvas.style.background = "transparent";
+    canvas.style.opacity = "1"; // Ensure it's fully visible initially
 
-    console.log(" ireworks canvas created at:", canvas.style.left, canvas.style.top);
+    console.log(" Fireworks canvas created at:", canvas.style.left, canvas.style.top);
 
     const ctx = canvas.getContext("2d");
 
@@ -202,13 +208,13 @@ function createFireworks(x, y) {
     }
 
     let particles = [];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 30; i++) {
         particles.push({
-            x: 100,
-            y: 100,
+            x: canvasSize / 2,
+            y: canvasSize / 2,
             angle: Math.random() * Math.PI * 2,
-            speed: Math.random() * 2 + 1,
-            size: Math.random() * 5 + 2,
+            speed: Math.random() * 4 + 2,
+            size: Math.random() * 8 + 3,
             color: `hsl(${Math.random() * 360}, 100%, 60%)`
         });
     }
@@ -225,11 +231,20 @@ function createFireworks(x, y) {
 
     animateFireworks();
 
-    // Remove the canvas after animation
+    //  Fade out effect
     setTimeout(() => {
-        console.log("Fireworks animation done. Removing canvas.");
-        canvas.remove();
-    }, 2000);
+        console.log(" Fireworks fading out...");
+        let fadeOut = setInterval(() => {
+            let opacity = parseFloat(canvas.style.opacity);
+            if (opacity <= 0) {
+                clearInterval(fadeOut);
+                canvas.remove();
+                console.log(" Fireworks canvas removed.");
+            } else {
+                canvas.style.opacity = (opacity - 0.05).toFixed(2);
+            }
+        }, 50);
+    }, 1200); // Start fading out after 1.2 seconds
 }
 
 // Hook into Quiz System
@@ -248,6 +263,4 @@ function handleCorrectAnswer(event) {
 
 // Attach to quiz answer buttons
 document.getElementById("true-btn").addEventListener("click", handleCorrectAnswer);
-document.getElementById("false-btn").addEventListener("click", handleCorrectAnswer);
-
-
+//document.getElementById("false-btn").addEventListener("click", handleCorrectAnswer);
