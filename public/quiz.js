@@ -195,7 +195,7 @@ function createFireworks(x, y) {
     document.body.appendChild(canvas);
 
     //  Set the size of the canvas
-    const canvasSize = 600;
+    const canvasSize = 1200;
     canvas.width = canvasSize;
     canvas.height = canvasSize;
 
