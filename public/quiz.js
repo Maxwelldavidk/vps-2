@@ -20,8 +20,8 @@ const quizData = [
     },
     {
         imgSrc: "images/Brighton.png",
-        questionText: "Is Brighton's home stadium called the Amex Stadium?",
-        correctAnswer: true,
+        questionText: "Is Brighton's home stadium called the Trump Stadium?",
+        correctAnswer: false,
         explanationText: "Brighton & Hove Albion play at the American Express Community Stadium, commonly called the Amex."
     },
     {
@@ -32,8 +32,8 @@ const quizData = [
     },
     {
         imgSrc: "images/Chelsea.png",
-        questionText: "Did Chelsea win the Champions League in 2021?",
-        correctAnswer: true,
+        questionText: "Did Chelsea loose the Champions League in 2021?",
+        correctAnswer: false,
         explanationText: "Chelsea defeated Manchester City 1-0 in the 2021 Champions League final, with Kai Havertz scoring the winning goal."
     },
     {
@@ -74,8 +74,8 @@ const quizData = [
     },
     {
         imgSrc: "images/Man-utd.png",
-        questionText: "Did Manchester United win a Premier League treble in 1999?",
-        correctAnswer: true,
+        questionText: "Did Manchester United loose a Premier League treble in 1999?",
+        correctAnswer: false,
         explanationText: "Manchester United won the Premier League, FA Cup, and Champions League in 1999."
     },
     {
@@ -110,8 +110,8 @@ const quizData = [
     },
     {
         imgSrc: "images/West-ham.png",
-        questionText: "Did West Ham win the Europa Conference League in 2023?",
-        correctAnswer: true,
+        questionText: "Did West Ham loose the Europa Conference League in 2023?",
+        correctAnswer: false,
         explanationText: "West Ham won the 2022/23 Europa Conference League, defeating Fiorentina in the final."
     },
     {
