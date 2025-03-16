@@ -169,3 +169,85 @@ falseButton.addEventListener("click", () => checkAnswer(false));
 // Initialize the first question
 updateQuestion(0);
 
+
+// Fireworks Effect - Simple & Clean Implementation
+function createFireworks(x, y) {
+    console.log("Fireworks function called at:", x, y);
+
+    // Create the fireworks canvas
+    const canvas = document.createElement("canvas");
+    canvas.classList.add("fireworks-canvas");
+    document.body.appendChild(canvas);
+
+    // Set size & position
+    canvas.style.position = "absolute";
+    canvas.style.left = `${x - 100}px`; // Center it based on 200px width
+    canvas.style.top = `${y - 100}px`;
+    canvas.width = 200;
+    canvas.height = 200;
+    canvas.style.zIndex = "9999";
+    canvas.style.pointerEvents = "none";
+    canvas.style.background = "transparent";
+
+    console.log(" ireworks canvas created at:", canvas.style.left, canvas.style.top);
+
+    const ctx = canvas.getContext("2d");
+
+    // Fireworks animation logic
+    function drawFireworkParticle(x, y, color, size) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    let particles = [];
+    for (let i = 0; i < 20; i++) {
+        particles.push({
+            x: 100,
+            y: 100,
+            angle: Math.random() * Math.PI * 2,
+            speed: Math.random() * 2 + 1,
+            size: Math.random() * 5 + 2,
+            color: `hsl(${Math.random() * 360}, 100%, 60%)`
+        });
+    }
+
+    function animateFireworks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.x += Math.cos(p.angle) * p.speed;
+            p.y += Math.sin(p.angle) * p.speed;
+            drawFireworkParticle(p.x, p.y, p.color, p.size);
+        });
+        requestAnimationFrame(animateFireworks);
+    }
+
+    animateFireworks();
+
+    // Remove the canvas after animation
+    setTimeout(() => {
+        console.log("Fireworks animation done. Removing canvas.");
+        canvas.remove();
+    }, 2000);
+}
+
+// Hook into Quiz System
+function handleCorrectAnswer(event) {
+    console.log(" Correct answer! Triggering fireworks...");
+    
+    // Get button position
+    const rect = event.target.getBoundingClientRect();
+    const x = rect.left + window.scrollX + rect.width / 2;
+    const y = rect.top + window.scrollY + rect.height / 2;
+
+    console.log(`Fireworks Position - X: ${x}, Y: ${y}`);
+
+    createFireworks(x, y);
+}
+
+// Attach to quiz answer buttons
+document.getElementById("true-btn").addEventListener("click", handleCorrectAnswer);
+document.getElementById("false-btn").addEventListener("click", handleCorrectAnswer);
+
+
