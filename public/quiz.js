@@ -139,15 +139,30 @@ function updateQuestion(index) {
 }
 
 // Function to check answer
-function checkAnswer(selectedAnswer) {
+function checkAnswer(selectedAnswer, event) {
     const data = quizData[currentQuestionIndex];
     const isCorrect = selectedAnswer === data.correctAnswer;
     
     feedbackContainer.innerHTML = `
-        <p>${isCorrect ? "Correct! " : "Incorrect "}</p>
+        <p>${isCorrect ? " Correct!" : " Incorrect!"}</p>
         <p><strong></strong> ${data.explanationText}</p>
     `;
     feedbackContainer.style.color = isCorrect ? "green" : "red";
+
+    //  Trigger fireworks only if the answer is correct
+    if (isCorrect) {
+        console.log(" Correct answer! Triggering fireworks...");
+        
+        // Get button position
+        const rect = event.target.getBoundingClientRect();
+        const x = rect.left + window.scrollX + rect.width / 2;
+        const y = rect.top + window.scrollY + rect.height / 2;
+
+        console.log(`Fireworks Position - X: ${x}, Y: ${y}`);
+        createFireworks(x, y);
+    } else {
+        console.log(" Incorrect answer! No fireworks.");
+    }
 }
 
 // Generate icons dynamically
@@ -162,16 +177,14 @@ quizData.forEach((item, index) => {
     iconGrid.appendChild(icon);
 });
 
-// Event listeners for answer buttons
-trueButton.addEventListener("click", () => checkAnswer(true));
-falseButton.addEventListener("click", () => checkAnswer(false));
+// Event listeners for answer buttons (pass event to checkAnswer)
+trueButton.addEventListener("click", (event) => checkAnswer(true, event));
+falseButton.addEventListener("click", (event) => checkAnswer(false, event));
 
 // Initialize the first question
 updateQuestion(0);
 
 
-// Fireworks Effect - Simple & Clean Implementation
-// Fireworks Effect - Larger Canvas
 // Fireworks Effect - Fade Away
 function createFireworks(x, y) {
     console.log(" Fireworks function called at:", x, y);
@@ -181,8 +194,8 @@ function createFireworks(x, y) {
     canvas.classList.add("fireworks-canvas");
     document.body.appendChild(canvas);
 
-    //  Set the size of the canvas (adjust as needed)
-    const canvasSize = 1200;
+    //  Set the size of the canvas
+    const canvasSize = 600;
     canvas.width = canvasSize;
     canvas.height = canvasSize;
 
@@ -193,7 +206,7 @@ function createFireworks(x, y) {
     canvas.style.zIndex = "9999";
     canvas.style.pointerEvents = "none";
     canvas.style.background = "transparent";
-    canvas.style.opacity = "1"; // Ensure it's fully visible initially
+    canvas.style.opacity = "1"; // Fully visible initially
 
     console.log(" Fireworks canvas created at:", canvas.style.left, canvas.style.top);
 
@@ -246,21 +259,6 @@ function createFireworks(x, y) {
         }, 50);
     }, 1200); // Start fading out after 1.2 seconds
 }
-
-// Hook into Quiz System
-function handleCorrectAnswer(event) {
-    console.log(" Correct answer! Triggering fireworks...");
-    
-    // Get button position
-    const rect = event.target.getBoundingClientRect();
-    const x = rect.left + window.scrollX + rect.width / 2;
-    const y = rect.top + window.scrollY + rect.height / 2;
-
-    console.log(`Fireworks Position - X: ${x}, Y: ${y}`);
-
-    createFireworks(x, y);
-}
-
 // Attach to quiz answer buttons
 document.getElementById("true-btn").addEventListener("click", handleCorrectAnswer);
-//document.getElementById("false-btn").addEventListener("click", handleCorrectAnswer);
+document.getElementById("false-btn").addEventListener("click", handleCorrectAnswer);
