@@ -195,7 +195,7 @@ function createFireworks(x, y) {
     document.body.appendChild(canvas);
 
     //  Set the size of the canvas
-    const canvasSize = 1200;
+    const canvasSize = 2000;
     canvas.width = canvasSize;
     canvas.height = canvasSize;
 
@@ -259,6 +259,3 @@ function createFireworks(x, y) {
         }, 50);
     }, 1200); // Start fading out after 1.2 seconds
 }
-// Attach to quiz answer buttons
-document.getElementById("true-btn").addEventListener("click", handleCorrectAnswer);
-document.getElementById("false-btn").addEventListener("click", handleCorrectAnswer);
