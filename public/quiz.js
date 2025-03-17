@@ -74,7 +74,7 @@ const quizData = [
     },
     {
         imgSrc: "images/Man-utd.png",
-        questionText: "Did Manchester United loose a Premier League treble in 1999?",
+        questionText: "Did Manchester United lose the FA Cup final in 1999, costing them a Premier League treble?",
         correctAnswer: false,
         explanationText: "Manchester United won the Premier League, FA Cup, and Champions League in 1999."
     },

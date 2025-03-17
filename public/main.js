@@ -28,7 +28,7 @@ fetch(dataUrl)
         }
         currentMatchweek += step;
         renderGraph(1, currentMatchweek);
-        setTimeout(stepAnimation, 350);
+        setTimeout(stepAnimation);
       }
       stepAnimation();
     }
