@@ -409,3 +409,26 @@ header {
     font-size: 1rem;
   }
 }
+
+.audio-button {
+  background: black;
+  color: white;
+  font-size: 14px;
+  padding: 8px 15px; 
+  border: 2px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+  width: fit-content; 
+  min-width: 120px; 
+  gap: 8px; 
+  margin: 15px auto; 
+}
+.audio-button:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
