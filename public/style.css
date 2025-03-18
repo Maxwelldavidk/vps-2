@@ -208,7 +208,7 @@ header {
 .quiz-container {
   max-width: 800px;
   margin: 50px auto;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.8);
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
@@ -364,7 +364,7 @@ header {
 
 /*For the statswrite up*/
 .soccer-writeup-top {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.8);
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
