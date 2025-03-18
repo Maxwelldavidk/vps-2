@@ -432,3 +432,71 @@ header {
   transform: scale(1.05);
 }
 
+
+/*guardiola write up*/
+
+.guardiola-writeup-top {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  max-width: 800px;
+  line-height: 1.8;
+  font-family: 'Arial', sans-serif;
+  color: #ffffff;
+}
+
+.guardiola-writeup-top h2 {
+  font-size: 2.2rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.guardiola-writeup-top p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Image Styling */
+.guardiola-image,
+.team-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.guardiola-image {
+  max-width: 400px; /* Adjust as needed */
+}
+
+.team-image {
+  max-width: 600px; /* Adjust as needed */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .guardiola-writeup-top {
+    padding: 20px;
+    margin: 15px;
+  }
+
+  .guardiola-writeup-top h2 {
+    font-size: 1.8rem;
+  }
+
+  .guardiola-writeup-top p {
+    font-size: 1rem;
+  }
+
+  .guardiola-image,
+  .team-image {
+    margin: 15px auto;
+  }
+}
